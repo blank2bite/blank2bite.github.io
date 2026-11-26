@@ -83,7 +83,7 @@
     overflow: hidden;
   }
   .hero-grid {
-    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
     padding-top: 80px; padding-bottom: 90px;
   }
   .tagline {
@@ -116,10 +116,14 @@
   .phone.p1 { right: 120px; top: 0; z-index: 2; }
   .phone.p2 { right: -10px; top: 70px; transform: rotate(6deg); opacity: .95; }
 
-  .hero-video { position: relative; width: 300px; margin-left: auto; margin-right: 40px; }
+  /* Il video è 1080x1920 con bordi blu: il riquadro mostra solo x 162-918 e y 200-1890 (telefono + didascalie) */
+  .hero-video { position: relative; width: min(320px, 100%, 40vh); margin-left: auto; margin-right: 40px; }
+  .hero-video .frame {
+    aspect-ratio: 756 / 1690; overflow: hidden; border-radius: 32px; background: #12233A;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.45), 0 0 0 2px #2B3B50;
+  }
   .hero-video video {
-    display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 28px; background: #12233A;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.45), inset 0 0 0 2px #2B3B50;
+    display: block; width: 142.857%; aspect-ratio: 9 / 16; margin-left: -21.429%; margin-top: -26.455%;
   }
   .sound {
     position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%;
@@ -209,7 +213,7 @@
     .phone img { border-radius: 24px; }
     .phone.p1 { right: auto; left: 50%; transform: translateX(-70%); }
     .phone.p2 { right: auto; left: 50%; transform: translateX(-10%) rotate(6deg); }
-    .hero-video { width: 260px; margin: 0 auto 56px; }
+    .hero-video { width: min(84vw, 380px); margin: 0 auto 48px; }
     .features { grid-template-columns: 1fr 1fr; }
     .screens { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
     .plans { grid-template-columns: 1fr; max-width: 380px; gap: 26px; }
@@ -260,7 +264,7 @@
       <p class="hero-note" data-i18n="hero_note">10 catture gratuite · Nessuna pubblicità</p>
     </div>
     <div class="hero-video">
-      <video id="demo" src="assets/video/demo-it.mp4" poster="assets/video/demo-it.jpg" muted autoplay loop playsinline preload="metadata" data-i18n-label="video_label" aria-label="Video: come funziona Blank2Bite"></video>
+      <div class="frame"><video id="demo" src="assets/video/demo-it.mp4" poster="assets/video/demo-it.jpg" muted autoplay loop playsinline preload="metadata" data-i18n-label="video_label" aria-label="Video: come funziona Blank2Bite"></video></div>
       <button class="sound" id="sound" type="button" aria-pressed="false" data-i18n-label="sound_label" aria-label="Attiva l'audio">
         <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>
         <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
