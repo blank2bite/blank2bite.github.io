@@ -116,6 +116,22 @@
   .phone.p1 { right: 120px; top: 0; z-index: 2; }
   .phone.p2 { right: -10px; top: 70px; transform: rotate(6deg); opacity: .95; }
 
+  .hero-video { position: relative; width: 300px; margin-left: auto; margin-right: 40px; }
+  .hero-video video {
+    display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 28px; background: #12233A;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.45), inset 0 0 0 2px #2B3B50;
+  }
+  .sound {
+    position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(14,22,32,0.75); color: #fff;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .sound:hover { background: rgba(14,22,32,0.95); }
+  .sound svg { width: 22px; height: 22px; }
+  .sound .on { display: none; }
+  .sound[aria-pressed="true"] .on { display: block; }
+  .sound[aria-pressed="true"] .off { display: none; }
+
   /* Sections */
   section { padding: 90px 0; }
   .section-head { text-align: center; max-width: 640px; margin: 0 auto 52px; }
@@ -193,6 +209,7 @@
     .phone img { border-radius: 24px; }
     .phone.p1 { right: auto; left: 50%; transform: translateX(-70%); }
     .phone.p2 { right: auto; left: 50%; transform: translateX(-10%) rotate(6deg); }
+    .hero-video { width: 260px; margin: 0 auto 56px; }
     .features { grid-template-columns: 1fr 1fr; }
     .screens { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
     .plans { grid-template-columns: 1fr; max-width: 380px; gap: 26px; }
@@ -242,9 +259,12 @@
       </div>
       <p class="hero-note" data-i18n="hero_note">10 catture gratuite · Nessuna pubblicità</p>
     </div>
-    <div class="phones" aria-hidden="true">
-      <div class="phone p1"><img data-shot="1" src="assets/screens/it-1.jpg" alt=""></div>
-      <div class="phone p2"><img data-shot="3" src="assets/screens/it-3.jpg" alt=""></div>
+    <div class="hero-video">
+      <video id="demo" src="assets/video/demo-it.mp4" poster="assets/video/demo-it.jpg" muted autoplay loop playsinline preload="metadata" data-i18n-label="video_label" aria-label="Video: come funziona Blank2Bite"></video>
+      <button class="sound" id="sound" type="button" aria-pressed="false" data-i18n-label="sound_label" aria-label="Attiva l'audio">
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
     </div>
   </div>
 </div>
@@ -371,6 +391,7 @@
       _title: "Blank2Bite – AI fishing journal",
       nav_features: "Features", nav_pricing: "Pricing", nav_support: "Support",
       hero_tag: "From blank to bite",
+      video_label: "Video: how Blank2Bite works", sound_label: "Turn sound on",
       hero_title: "The fishing journal that <span>works for you</span>",
       hero_lead: "Snap a photo: Blank2Bite identifies the species with AI and saves location, weather, moon and sea conditions. Find out when and where the fish bite.",
       get_on: "Get it on", dl_on: "Download on the",
@@ -402,6 +423,7 @@
   T.it = { _title: document.title };
   document.querySelectorAll("[data-i18n]").forEach(el => T.it[el.dataset.i18n] = el.textContent);
   document.querySelectorAll("[data-i18n-html]").forEach(el => T.it[el.dataset.i18nHtml] = el.innerHTML);
+  document.querySelectorAll("[data-i18n-label]").forEach(el => T.it[el.dataset.i18nLabel] = el.getAttribute("aria-label"));
 
   function setLang(lang) {
     const t = T[lang];
@@ -410,6 +432,13 @@
     document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t[el.dataset.i18n]);
     document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t[el.dataset.i18nHtml]);
     document.querySelectorAll("img[data-shot]").forEach(img => img.src = `assets/screens/${lang}-${img.dataset.shot}.jpg`);
+    document.querySelectorAll("[data-i18n-label]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nLabel]));
+    const v = document.getElementById("demo");
+    if (!v.src.endsWith(`demo-${lang}.mp4`)) {
+      v.poster = `assets/video/demo-${lang}.jpg`;
+      v.src = `assets/video/demo-${lang}.mp4`;
+      v.play().catch(() => {});
+    }
     document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
     try { localStorage.setItem("lang", lang); } catch (e) {}
   }
@@ -423,6 +452,14 @@
   setLang(T[param] ? param : (T[saved] ? saved : browser));
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  const sound = document.getElementById("sound");
+  sound.addEventListener("click", () => {
+    const v = document.getElementById("demo");
+    v.muted = !v.muted;
+    if (!v.muted) v.play().catch(() => {});
+    sound.setAttribute("aria-pressed", String(!v.muted));
+  });
 </script>
 </body>
 </html>
