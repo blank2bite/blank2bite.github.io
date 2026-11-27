@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://blank2bite.com/</loc>
     <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://blank2bite.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blank2bite.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blank2bite.com/"/>
+  </url>
+  <url>
+    <loc>https://blank2bite.com/en/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://blank2bite.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blank2bite.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blank2bite.com/"/>
   </url>
   <url>
     <loc>https://blank2bite.com/privacy-policy.html</loc>
@@ -10,6 +21,6 @@
   </url>
   <url>
     <loc>https://blank2bite.com/delete-account.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
 </urlset>
